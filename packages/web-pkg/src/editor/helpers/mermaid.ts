@@ -35,6 +35,10 @@ export function renderMermaid(
       startOnLoad: false,
       securityLevel: 'strict',
       suppressErrorRendering: true,
+      // labels as svg text instead of html, less html for a sanitizer to miss
+      htmlLabels: false,
+      // added to mermaid's defaults, keeps diagrams from re-enabling html labels
+      secure: ['htmlLabels'],
       // the default elk layout adds ~450 KB (gzipped), dagre ~30 KB
       layout: 'dagre',
       theme: dark ? 'dark' : 'default'

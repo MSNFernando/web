@@ -26,6 +26,14 @@ describe('renderMermaid', () => {
     expect(render).toHaveBeenCalledWith(expect.any(String), 'pie')
   })
 
+  it('renders labels as svg text and keeps diagrams from re-enabling html labels', async () => {
+    await renderMermaid('pie')
+
+    expect(initialize).toHaveBeenCalledWith(
+      expect.objectContaining({ htmlLabels: false, secure: ['htmlLabels'] })
+    )
+  })
+
   it('uses the dark theme on request', async () => {
     await renderMermaid('pie', { dark: true })
 
