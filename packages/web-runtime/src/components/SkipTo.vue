@@ -14,7 +14,11 @@ const { target } = defineProps<{
   target: string
 }>()
 
-const targetElement = computed(() => document.getElementById(target))
+// prefer the <main> landmark inside the target, so the sidebar navigation and top bar are skipped
+const targetElement = computed(() => {
+  const element = document.getElementById(target)
+  return element?.querySelector<HTMLElement>('main') ?? element
+})
 
 function skipToTarget() {
   if (unref(targetElement)) {
