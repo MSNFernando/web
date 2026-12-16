@@ -35,7 +35,11 @@ export const useSideBar = defineStore('sideBar', () => {
   let opener: HTMLElement | null = null
   const rememberOpener = () => {
     const active = document.activeElement
-    if (active instanceof HTMLElement && active !== document.body && !active.closest('#app-sidebar')) {
+    if (
+      active instanceof HTMLElement &&
+      active !== document.body &&
+      !active.closest('#app-sidebar')
+    ) {
       opener = active
     }
   }
@@ -72,7 +76,9 @@ export const useSideBar = defineStore('sideBar', () => {
   const closeSideBar = () => {
     const wasOpen = unref(isSideBarOpen)
     // read before the sidebar unmounts, the sidebar may hold the focus
-    const focusInSidebar = !!document.getElementById('app-sidebar')?.contains(document.activeElement)
+    const focusInSidebar = !!document
+      .getElementById('app-sidebar')
+      ?.contains(document.activeElement)
     isSideBarOpen.value = false
     sideBarActivePanel.value = null
     if (wasOpen && focusInSidebar) {
