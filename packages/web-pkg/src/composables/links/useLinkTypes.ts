@@ -46,7 +46,7 @@ export const useLinkTypes = () => {
   const linkShareRoles = [
     {
       id: SharingLinkType.View,
-      displayName: $gettext('Can view'),
+      displayName: $gettext('Can view and download'),
       description: $gettext('View, download'),
       icon: 'eye'
     },

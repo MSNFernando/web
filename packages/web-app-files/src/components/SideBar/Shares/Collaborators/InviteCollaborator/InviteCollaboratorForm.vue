@@ -93,6 +93,11 @@
         </template>
       </oc-select>
     </div>
+    <p
+      id="files-share-invite-help"
+      class="text-sm text-role-on-surface-variant mt-1 mb-0"
+      v-text="$gettext('Pick someone from the list, then choose what they can do.')"
+    />
     <div class="flex justify-between flex-wrap mt-2">
       <role-dropdown
         mode="create"
@@ -143,6 +148,7 @@
           class="ml-2 px-7"
           data-testid="new-collaborators-form-create-button"
           :disabled="!isValid || saving"
+          :title="!isValid ? $gettext('Pick a person first') : undefined"
           :appearance="saving ? 'outline' : 'filled'"
           submit="submit"
           :show-spinner="savingDelayed"

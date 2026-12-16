@@ -11,7 +11,7 @@
       class="mt-2"
     />
     <p v-else key="no-share-permissions-message" v-text="noSharePermsMessage" />
-    <template v-if="hasSharees">
+    <template v-if="hasSharees || owner">
       <div id="files-collaborators-headline" class="flex items-center justify-between">
         <h3 class="font-semibold text-base my-0" v-text="sharedWithLabel" />
       </div>
@@ -24,6 +24,22 @@
         :class="{ 'mb-4': showSpaceMembers, 'mb-2': !showSpaceMembers }"
         :aria-label="$gettext('Share receivers')"
       >
+        <li v-if="owner" data-testid="files-collaborators-owner" class="flex items-center">
+          <user-avatar
+            :user-id="owner.id"
+            :user-name="owner.displayName"
+            class="files-collaborators-collaborator-indicator"
+          />
+          <span class="pl-2 min-w-0 grow wrap-anywhere">
+            <span v-text="owner.displayName" />
+            <span
+              v-if="owner.isCurrentUser"
+              class="text-role-on-surface-variant text-sm"
+              v-text="$gettext('(you)')"
+            />
+          </span>
+          <span class="text-role-on-surface-variant text-sm" v-text="$gettext('Owner')" />
+        </li>
         <li v-for="collaborator in paginatedCollaborators" :key="collaborator.id">
           <collaborator-list-item
             :share="collaborator"
@@ -89,7 +105,8 @@ import {
   CustomComponentTarget,
   useClientService,
   useLocalPagination,
-  useRouter
+  useRouter,
+  UserAvatar
 } from '@opencloud-eu/web-pkg'
 import { isLocationSharesActive } from '@opencloud-eu/web-pkg'
 import { textUtils } from '../../../helpers/textUtils'
@@ -182,7 +199,26 @@ const inviteCollaboratorHelp = computed(() =>
 )
 
 const helpersEnabled = computed(() => unref(configOptions).contextHelpers)
-const sharedWithLabel = computed(() => $gettext('Shared with'))
+const sharedWithLabel = computed(() => $gettext('Who has access'))
+
+// the owner always has access and is listed first, even when nothing is shared yet
+const owner = computed(() => {
+  if (unref(showSpaceMembers)) {
+    return null
+  }
+  const currentUser = unref(user)
+  const resourceOwner = unref(resource)?.owner
+  if (resourceOwner?.id && resourceOwner.id === currentUser?.id) {
+    return { id: currentUser.id, displayName: currentUser.displayName, isCurrentUser: true }
+  }
+  if (unref(matchingSpace)?.isOwner?.(currentUser)) {
+    return { id: currentUser.id, displayName: currentUser.displayName, isCurrentUser: true }
+  }
+  if (resourceOwner?.id && resourceOwner.displayName) {
+    return { id: resourceOwner.id, displayName: resourceOwner.displayName, isCurrentUser: false }
+  }
+  return null
+})
 const spaceMemberLabel = computed(() => $gettext('Space members'))
 const hasSharees = computed(() => unref(collaborators).length > 0)
 
