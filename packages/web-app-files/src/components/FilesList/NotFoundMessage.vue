@@ -1,7 +1,7 @@
 <template>
   <no-content-message id="files-list-not-found-message" img-src="images/illustrations/404.svg">
     <template #message>
-      <span v-text="$gettext('Resource not found')" />
+      <h1 class="m-0 text-xl font-normal" v-text="$gettext('Resource not found')" />
     </template>
     <template #callToAction>
       <p
