@@ -8,6 +8,7 @@ exports[`FileShares > collaborators list > renders sharedWithLabel and sharee li
   </div>
   <custom-component-target-stub data-v-5d17c3fa="" extensionpoint="[object Object]"></custom-component-target-stub>
   <ul data-v-5d17c3fa="" id="files-collaborators-list" class="oc-list mb-2" aria-label="Share receivers">
+    <!--v-if-->
     <li data-v-5d17c3fa="">
       <collaborator-list-item-stub data-v-5d17c3fa="" share="[object Object]" modifiable="true" removable="true" islocked="[Function]" isspaceshare="false" filterterm=""></collaborator-list-item-stub>
     </li>
@@ -35,6 +36,7 @@ exports[`FileShares > current space > loads space members if a space is given an
   </div>
   <custom-component-target-stub data-v-5d17c3fa="" extensionpoint="[object Object]"></custom-component-target-stub>
   <ul data-v-5d17c3fa="" id="files-collaborators-list" class="oc-list mb-4" aria-label="Share receivers">
+    <!--v-if-->
     <li data-v-5d17c3fa="">
       <collaborator-list-item-stub data-v-5d17c3fa="" share="[object Object]" modifiable="false" removable="false" islocked="[Function]" isspaceshare="false" filterterm=""></collaborator-list-item-stub>
     </li>
