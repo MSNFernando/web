@@ -190,7 +190,7 @@ describe('Collaborator ListItem component', () => {
       vi.mocked(sharesStore.updateShare).mockRejectedValue(new Error())
 
       const label = `${selectors.collaboratorRole} .files-recipient-role-select-btn .truncate`
-      expect(wrapper.find(label).text()).toEqual('Can view')
+      expect(wrapper.find(label).text()).toEqual('Can view and download')
 
       await wrapper.find(`#files-recipient-role-drop-btn-${newRole.id}`).trigger('click')
       await nextTicks(4)
@@ -198,7 +198,7 @@ describe('Collaborator ListItem component', () => {
       // the save was actually attempted (and rejected)
       expect(sharesStore.updateShare).toHaveBeenCalled()
       // ... so the dropdown must show the previously saved role again, not the new one
-      expect(wrapper.find(label).text()).toEqual('Can view')
+      expect(wrapper.find(label).text()).toEqual('Can view and download')
     })
     it('keeps the new role if the role change succeeds but the space refresh fails', async () => {
       vi.spyOn(console, 'error').mockImplementation(() => undefined)

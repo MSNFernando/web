@@ -211,7 +211,7 @@ const owner = computed(() => {
   if (resourceOwner?.id && resourceOwner.id === currentUser?.id) {
     return { id: currentUser.id, displayName: currentUser.displayName, isCurrentUser: true }
   }
-  if (unref(matchingSpace)?.isOwner?.(currentUser)) {
+  if (unref(space)?.isOwner?.(currentUser)) {
     return { id: currentUser.id, displayName: currentUser.displayName, isCurrentUser: true }
   }
   if (resourceOwner?.id && resourceOwner.displayName) {

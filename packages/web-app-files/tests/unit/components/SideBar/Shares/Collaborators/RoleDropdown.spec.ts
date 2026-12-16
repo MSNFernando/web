@@ -15,7 +15,7 @@ describe('RoleDropdown', () => {
   it('renders a button with invite text if no existing role given', () => {
     const { wrapper } = getWrapper({ mountType: shallowMount })
     expect(wrapper.find(selectors.recipientRoleBtn).exists()).toBeTruthy()
-    expect(wrapper.find(`${selectors.recipientRoleBtn} span`).text()).toEqual('Can view')
+    expect(wrapper.find(`${selectors.recipientRoleBtn} span`).text()).toEqual('Can view and download')
   })
   it('renders a button with existing role if given', () => {
     const { wrapper } = getWrapper({
@@ -92,7 +92,7 @@ describe('RoleDropdown', () => {
         availableInternalShareRoles: [canView, canEdit]
       })
       await wrapper.find(`#files-recipient-role-drop-btn-${canView.id}`).trigger('click')
-      expect(wrapper.find(`${selectors.recipientRoleBtn} span`).text()).toEqual('Can view')
+      expect(wrapper.find(`${selectors.recipientRoleBtn} span`).text()).toEqual('Can view and download')
 
       wrapper.vm.resetSelectedRole()
       await wrapper.vm.$nextTick()
@@ -112,7 +112,7 @@ describe('RoleDropdown', () => {
         'Custom permissions'
       )
       await wrapper.find(`#files-recipient-role-drop-btn-${canView.id}`).trigger('click')
-      expect(wrapper.find(`${selectors.recipientRoleBtn} span`).text()).toEqual('Can view')
+      expect(wrapper.find(`${selectors.recipientRoleBtn} span`).text()).toEqual('Can view and download')
 
       wrapper.vm.resetSelectedRole()
       await wrapper.vm.$nextTick()
