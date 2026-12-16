@@ -58,6 +58,7 @@
           :label="getResourceCheckboxLabel(item)"
           :label-hidden="true"
           size="large"
+          class="min-w-6 min-h-6 justify-center"
           :disabled="isResourceDisabled(item)"
           :model-value="highlighted"
           :data-test-selection-resource-name="item.name"

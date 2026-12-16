@@ -6,7 +6,7 @@
     appearance="raw-inverse"
     color-role="chrome"
     no-hover
-    class="my-2"
+    class="my-2 min-w-6 min-h-6 justify-center"
     @click.stop="sidebarStore.toggleSideBar()"
   >
     <oc-icon name="side-bar-right" :fill-type="buttonIconFillType" />

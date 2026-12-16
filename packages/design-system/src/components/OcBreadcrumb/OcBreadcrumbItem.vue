@@ -3,7 +3,11 @@
     :is="tag"
     v-bind="tagAttrs"
     :aria-current="current ? 'page' : null"
-    :class="{ 'text-role-on-surface': !item.onClick, 'font-bold': current && isInteractive }"
+    :class="{
+      'text-role-on-surface': !item.onClick,
+      'font-bold': current && isInteractive,
+      'min-h-6': isInteractive
+    }"
   >
     <span :class="[textClass, { 'hover:underline': isInteractive }]" :title="item.text">
       <oc-icon
