@@ -93,7 +93,10 @@ const sidebarProps = computed(() => {
   ]
   return {
     ...unref(attrs),
-    class: classes
+    class: classes,
+    role: 'complementary',
+    'aria-labelledby': 'app-sidebar-title',
+    onKeydown: onSidebarKeydown
   }
 })
 
@@ -108,6 +111,14 @@ const onBottomDrawerClicked = (event: MouseEvent) => {
     // in some scenarios we want to close the bottom drawer, e.g. when clicking outside or on a link
     closeSideBar()
   }
+}
+// Escape closes the sidebar, unless an inner control (e.g. an open dropdown or combobox) already used the key
+const onSidebarKeydown = (event: KeyboardEvent) => {
+  if (event.key !== 'Escape' || event.defaultPrevented) {
+    return
+  }
+  event.stopPropagation()
+  closeSideBar()
 }
 const closeSideBar = () => {
   sidebarStore.closeSideBar()
