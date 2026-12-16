@@ -7,6 +7,12 @@ import { AuthStore, ConfigStore, UserStore } from '../../composables' // @ts-ign
 import { stringify } from 'qs'
 import { DavProperty } from '@opencloud-eu/web-client/webdav'
 
+/**
+ * The server answers has-preview for text/plain and renders a 640x480 white page with 12pt text,
+ * which at list size is a blank white square. The type icon is the better picture there.
+ */
+const MIME_TYPES_WITHOUT_PREVIEW = ['text/plain']
+
 export class PreviewService {
   clientService: ClientService
   configStore: ConfigStore
@@ -45,7 +51,11 @@ export class PreviewService {
   ): Promise<string | undefined> {
     const { space, resource } = options
 
-    if (!resource.canDownload() || !resource.hasPreview?.()) {
+    if (
+      !resource.canDownload() ||
+      !resource.hasPreview?.() ||
+      MIME_TYPES_WITHOUT_PREVIEW.includes(resource.mimeType?.split(';')[0].trim().toLowerCase())
+    ) {
       return undefined
     }
 

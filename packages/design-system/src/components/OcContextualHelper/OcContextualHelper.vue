@@ -4,7 +4,7 @@
       :id="buttonId"
       :aria-label="$gettext('Show more information')"
       appearance="raw"
-      class="flex items-center"
+      class="flex items-center justify-center min-w-6 min-h-6 -m-1"
       no-hover
     >
       <oc-icon name="question" fill-type="line" size-class="size-4" />

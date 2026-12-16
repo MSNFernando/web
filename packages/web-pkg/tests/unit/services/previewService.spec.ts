@@ -36,6 +36,20 @@ describe('PreviewService', () => {
       })
       expect(preview).toBeUndefined()
     })
+    it('does not load preview for text files, the type icon is shown instead', async () => {
+      const { previewService } = getWrapper({ supportedMimeTypes: ['text/plain'], version: '1' })
+      const preview = await previewService.loadPreview({
+        space: mock<SpaceResource>(),
+        resource: mock<Resource>({
+          mimeType: 'text/plain; charset=utf-8',
+          webDavPath: '/',
+          etag: '',
+          canDownload: () => true,
+          hasPreview: () => true
+        })
+      })
+      expect(preview).toBeUndefined()
+    })
     it('does not load preview for folders', async () => {
       const supportedMimeTypes = ['image/png']
       const { previewService } = getWrapper({ supportedMimeTypes, version: '1' })

@@ -1,24 +1,19 @@
 <template>
-  <div class="flex flex-col">
-    <oc-button
-      v-oc-tooltip="tooltip"
-      gap-size="none"
-      appearance="raw"
-      no-hover
-      @click="copyLinkToClipboard"
-    >
-      <oc-icon
-        size-class="size-4"
-        :name="copied ? 'checkbox-circle' : 'file-copy'"
-        fill-type="line"
-      />
-      <span class="ml-1" v-text="$gettext('Internal link')" />
-    </oc-button>
-    <p
-      class="text-sm text-role-on-surface-variant m-0"
-      v-text="$gettext('Opens the file for people who already have access.')"
+  <oc-button
+    v-oc-tooltip="tooltip"
+    class="shrink-0 whitespace-nowrap"
+    gap-size="none"
+    appearance="raw"
+    no-hover
+    @click="copyLinkToClipboard"
+  >
+    <oc-icon
+      size-class="size-4"
+      :name="copied ? 'checkbox-circle' : 'file-copy'"
+      fill-type="line"
     />
-  </div>
+    <span class="ml-1" v-text="$gettext('Internal link')" />
+  </oc-button>
 </template>
 
 <script setup lang="ts">
