@@ -146,7 +146,7 @@ import {
 } from '@opencloud-eu/web-pkg'
 import { storeToRefs } from 'pinia'
 import { debounce } from 'lodash-es'
-import { useRouteQuery, useRouter, useSearch } from '@opencloud-eu/web-pkg'
+import { useActiveApp, useRouteQuery, useRouter, useSearch } from '@opencloud-eu/web-pkg'
 import { eventBus } from '@opencloud-eu/web-pkg'
 import {
   ComponentPublicInstance,
@@ -176,6 +176,7 @@ const { isMobile } = useIsMobile()
 const scopeQueryValue = useRouteQuery('scope')
 const availableProviders = useAvailableProviders()
 const isAppActive = useIsAppActive()
+const activeApp = useActiveApp()
 const { showErrorMessage } = useMessages()
 
 const authStore = useAuthStore()
@@ -488,7 +489,9 @@ const isSearchBarEnabled = computed(() => {
     unref(availableProviders).length &&
     unref(userContextReady) &&
     !unref(publicLinkContextReady) &&
-    !unref(isAppActive)
+    !unref(isAppActive) &&
+    // searching does nothing in the admin settings
+    unref(activeApp) !== 'admin-settings'
   )
 })
 
