@@ -68,6 +68,7 @@ import { v4 as uuidV4 } from 'uuid'
 import { inject, computed, ref, unref, Ref, watch } from 'vue'
 import { useGettext } from 'vue3-gettext'
 import { ShareRole } from '@opencloud-eu/web-client'
+import { useRoleDisplayName } from '@opencloud-eu/web-pkg'
 
 const {
   existingShareRole = undefined,
@@ -90,6 +91,7 @@ const emit = defineEmits<{
 }>()
 
 const { $gettext } = useGettext()
+const { getRoleDisplayName } = useRoleDisplayName()
 
 const dropButtonTooltip = computed(() => {
   if (isLocked) {
@@ -181,7 +183,7 @@ const roleButtonId = computed(() => {
 })
 
 const inviteLabel = computed(() => {
-  return $gettext(selectedRole.value?.displayName || '')
+  return getRoleDisplayName(selectedRole.value?.displayName || '')
 })
 
 const roleButtonLabel = computed(() => {

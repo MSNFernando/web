@@ -3,7 +3,7 @@
     <div class="flex items-center min-w-0">
       <resource-icon :resource="resource" class="mr-2 relative shrink-0" />
       <div class="min-w-0">
-        <h2 data-testid="files-info-name" class="font-semibold m-0 text-base min-w-0">
+        <h2 id="app-sidebar-title" data-testid="files-info-name" class="font-semibold m-0 text-base min-w-0">
           <resource-name
             :name="name"
             :extension="resource.extension"

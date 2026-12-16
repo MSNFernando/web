@@ -40,6 +40,19 @@ const documentEscapeHandler = (event: KeyboardEvent) => {
   tooltipElements.forEach((el) => hideTooltip(el))
 }
 
+// Tooltips live in one presentational wrapper instead of loose in <body>, so they are not reported
+// as content outside of every landmark region
+const getTooltipContainer = () => {
+  let container = document.getElementById('oc-tooltip-container')
+  if (!container) {
+    container = document.createElement('div')
+    container.id = 'oc-tooltip-container'
+    container.setAttribute('role', 'presentation')
+    document.body.appendChild(container)
+  }
+  return container
+}
+
 const showTooltip = async (el: HTMLElement) => {
   const data = tooltipMap.get(el)
   if (!data || data.tooltipEl || lastInputWasTouch) {
@@ -58,7 +71,7 @@ const showTooltip = async (el: HTMLElement) => {
   arrowEl.classList.add('arrow')
   tooltipEl.appendChild(arrowEl)
 
-  document.body.appendChild(tooltipEl)
+  getTooltipContainer().appendChild(tooltipEl)
   data.tooltipEl = tooltipEl
   tooltipElements.add(el)
   if (tooltipElements.size === 1) {

@@ -4,7 +4,12 @@ export const FolderViewModeConstants = {
     table: 'resource-table',
     tiles: 'resource-tiles'
   },
-  defaultModeName: 'resource-tiles',
+  // on phones (below the sm breakpoint) a list is easier to scan than tiles; a mode the user picked still wins
+  get defaultModeName(): 'resource-table' | 'resource-tiles' {
+    return typeof window !== 'undefined' && window.matchMedia?.('(max-width: 639px)')?.matches
+      ? 'resource-table'
+      : 'resource-tiles'
+  },
   queryName: 'view-mode',
   tilesSizeDefault: 2,
   tilesSizeMax: 6,

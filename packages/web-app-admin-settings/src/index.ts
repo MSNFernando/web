@@ -223,6 +223,31 @@ export default defineWebApplication({
         items.push(menuItem)
       }
 
+      const isNewDisabled = () => {
+        if (
+          unref(currentRoute).name === 'admin-settings-spaces' &&
+          unref(createSpaceAction)?.isVisible()
+        ) {
+          return false
+        }
+
+        if (
+          unref(currentRoute).name === 'admin-settings-users' &&
+          unref(createUserAction).isVisible()
+        ) {
+          return false
+        }
+
+        if (
+          unref(currentRoute).name === 'admin-settings-groups' &&
+          unref(createGroupAction).isVisible()
+        ) {
+          return false
+        }
+
+        return true
+      }
+
       const floatingActionButton: FloatingActionButtonExtension = {
         id: `com.github.opencloud-eu.web.${appInfo.id}.floating-action-button`,
         extensionPointIds: ['app.admin-settings.floating-action-button'],
@@ -250,30 +275,8 @@ export default defineWebApplication({
 
           return null
         },
-        isDisabled: () => {
-          if (
-            unref(currentRoute).name === 'admin-settings-spaces' &&
-            unref(createSpaceAction)?.isVisible()
-          ) {
-            return false
-          }
-
-          if (
-            unref(currentRoute).name === 'admin-settings-users' &&
-            unref(createUserAction).isVisible()
-          ) {
-            return false
-          }
-
-          if (
-            unref(currentRoute).name === 'admin-settings-groups' &&
-            unref(createGroupAction).isVisible()
-          ) {
-            return false
-          }
-
-          return true
-        }
+        isVisible: () => !isNewDisabled(),
+        isDisabled: () => isNewDisabled()
       }
 
       items.push(floatingActionButton)

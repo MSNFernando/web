@@ -1,0 +1,49 @@
+name: Filebase release
+
+# Builds the web UI and publishes the same two tarballs the OpenCloud server fetches
+# (web.tar.gz, third-party-licenses.tar.gz) as assets of a GitHub release.
+# Trigger: push a tag like v8.2.4-fb.1
+
+on:
+  push:
+    tags:
+      - 'v*-fb.*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Enable pnpm (version from package.json packageManager)
+        run: corepack enable
+
+      - run: pnpm install --frozen-lockfile
+
+      # Same as upstream's `make -f Makefile.release`: pnpm build, copy config/config.json.dist
+      # into dist/, tar dist/ to release/web.tar.gz, then export the licenses
+      # (pnpm licenses:csv, pnpm licenses:save) and tar them to release/third-party-licenses.tar.gz
+      - name: Build and package
+        run: make -f Makefile.release NO_INSTALL=1
+
+      - name: Check the archives
+        run: |
+          ls -l release
+          tar -tzf release/web.tar.gz | grep -q '^index.html$'
+          tar -tzf release/web.tar.gz | grep -q '^config.json.dist$'
+
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            release/web.tar.gz release/third-party-licenses.tar.gz \
+            --title "Filebase web $GITHUB_REF_NAME" \
+            --notes "Filebase web UI based on OpenCloud web. Built from $GITHUB_SHA."

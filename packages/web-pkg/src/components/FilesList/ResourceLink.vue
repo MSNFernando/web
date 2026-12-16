@@ -11,7 +11,7 @@
     :type="!isNavigatable ? 'button' : undefined"
     :no-hover="!isNavigatable ? true : undefined"
     :draggable="false"
-    class="oc-resource-link max-w-full inline-flex"
+    class="oc-resource-link max-w-full inline-flex items-center min-h-6"
     @dragstart.prevent.stop
     @click="emitClick"
   >

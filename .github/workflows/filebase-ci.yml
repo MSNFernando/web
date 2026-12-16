@@ -1,0 +1,45 @@
+name: Filebase CI
+
+on:
+  pull_request:
+    branches: [filebase]
+  workflow_dispatch:
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - run: corepack enable
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Type check
+        run: pnpm check:types
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Unit tests of the touched components
+        run: >
+          pnpm test:unit --run
+          packages/web-pkg/tests/unit/components/sidebar
+          packages/web-pkg/tests/unit/components/FilesList
+          packages/web-pkg/tests/unit/composables/piniaStores
+          packages/web-app-files/tests/unit/components/SideBar
+          packages/web-app-files/tests/unit/components/Shares
+          packages/web-app-files/tests/unit/composables/actions
+          packages/web-runtime/tests/unit/components/SkipTo.spec.ts
+          packages/web-runtime/tests/unit/components/Topbar
+          packages/web-app-search
+          packages/web-app-admin-settings/tests/unit/components
+          packages/design-system/src/directives
+          packages/design-system/src/components/OcBreadcrumb
+
+      - name: Build
+        run: pnpm build

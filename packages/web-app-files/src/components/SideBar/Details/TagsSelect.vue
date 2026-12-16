@@ -308,3 +308,14 @@ const getAdditionalAttributes = (tag: string) => {
 
 const getTagToolTip = (tag: string) => $gettext(`Search for tag %{tag}`, { tag })
 </script>
+
+<style>
+@reference '@opencloud-eu/design-system/tailwind';
+
+@layer components {
+  /* the design system hides the focus ring while the list is open, the tags input keeps it visible */
+  .tags-select:focus-within .vs__dropdown-toggle {
+    @apply outline-2 outline-role-secondary -outline-offset-2;
+  }
+}
+</style>

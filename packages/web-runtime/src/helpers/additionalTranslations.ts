@@ -23,6 +23,7 @@ export const additionalTranslations = {
     'View, download, upload, edit, add, delete and manage members.'
   ),
   shareRoleLabelViewer: $gettext('Can view'),
+  shareRoleLabelViewerDownload: $gettext('Can view and download'),
   shareRoleLabelEditor: $gettext('Can edit'),
   shareRoleLabelUploader: $gettext('Can upload'),
   shareRoleLabelManager: $gettext('Can manage')

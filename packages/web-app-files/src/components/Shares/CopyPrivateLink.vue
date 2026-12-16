@@ -1,5 +1,5 @@
 <template>
-  <div class="flex items-center">
+  <div class="flex flex-col">
     <oc-button
       v-oc-tooltip="tooltip"
       gap-size="none"
@@ -12,8 +12,12 @@
         :name="copied ? 'checkbox-circle' : 'file-copy'"
         fill-type="line"
       />
-      <span class="ml-1" v-text="$gettext('Permanent link')" />
+      <span class="ml-1" v-text="$gettext('Internal link')" />
     </oc-button>
+    <p
+      class="text-sm text-role-on-surface-variant m-0"
+      v-text="$gettext('Opens the file for people who already have access.')"
+    />
   </div>
 </template>
 
@@ -32,8 +36,8 @@ const { copy, copied } = useClipboard({ legacy: true, copiedDuring: 550 })
 const copyLinkToClipboard = () => {
   copy(resource.privateLink)
   showMessage({
-    title: $gettext('Permanent link copied'),
-    desc: $gettext('The permanent link has been copied to your clipboard.')
+    title: $gettext('Internal link copied'),
+    desc: $gettext('The internal link has been copied to your clipboard.')
   })
 }
 

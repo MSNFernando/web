@@ -63,7 +63,7 @@
               <span
                 v-oc-tooltip="$gettext(share.role.description)"
                 class="mr-1"
-                v-text="$gettext(share.role.displayName)"
+                v-text="getRoleDisplayName(share.role.displayName)"
               />
             </div>
           </div>
@@ -117,7 +117,12 @@ import {
 } from '@opencloud-eu/web-pkg'
 import { Resource, extractDomSelector } from '@opencloud-eu/web-client'
 import { computed, inject, ref, Ref, unref } from 'vue'
-import { formatDateFromDateTime, useClientService, UserAvatar } from '@opencloud-eu/web-pkg'
+import {
+  formatDateFromDateTime,
+  useClientService,
+  useRoleDisplayName,
+  UserAvatar
+} from '@opencloud-eu/web-pkg'
 import { RouteLocationNamedRaw } from 'vue-router'
 import { useGettext } from 'vue3-gettext'
 import { SpaceResource, isProjectSpaceResource } from '@opencloud-eu/web-client'
@@ -147,6 +152,7 @@ defineEmits<{
   (e: 'onDelete', share: CollaboratorShare): void
 }>()
 
+const { getRoleDisplayName } = useRoleDisplayName()
 const { showMessage, showErrorMessage } = useMessages()
 const userStore = useUserStore()
 const clientService = useClientService()

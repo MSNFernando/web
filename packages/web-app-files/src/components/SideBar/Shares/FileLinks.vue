@@ -16,6 +16,10 @@
         <span v-text="$gettext('Add link')" />
       </oc-button>
     </div>
+    <p
+      class="text-sm text-role-on-surface-variant mt-1 mb-0"
+      v-text="$gettext('Anyone with a public link can open the file without signing in.')"
+    />
     <p v-if="!directLinks.length" class="files-links-empty" v-text="noLinksLabel" />
     <ul v-else id="files-links-list" class="oc-list" :aria-label="$gettext('Public links')">
       <li v-for="link in displayLinks" :key="link.id">

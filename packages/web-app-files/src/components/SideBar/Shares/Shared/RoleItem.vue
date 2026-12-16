@@ -2,7 +2,7 @@
   <span :id="`files-role-${(role as ShareRole).id}`" class="roles-select-role-item text-left">
     <span
       class="font-semibold block w-full leading-4"
-      v-text="$gettext((role as ShareRole).displayName)"
+      v-text="getRoleDisplayName((role as ShareRole).displayName)"
     />
     <span class="m-0 text-sm block leading-4" v-text="$gettext((role as ShareRole).description)" />
   </span>
@@ -10,8 +10,11 @@
 
 <script setup lang="ts">
 import { ShareRole } from '@opencloud-eu/web-client'
+import { useRoleDisplayName } from '@opencloud-eu/web-pkg'
 
 const { role } = defineProps<{
   role: ShareRole
 }>()
+
+const { getRoleDisplayName } = useRoleDisplayName()
 </script>

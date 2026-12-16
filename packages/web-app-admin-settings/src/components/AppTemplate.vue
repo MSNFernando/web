@@ -17,10 +17,14 @@
               class="py-1 px-4 top-0 z-20 rounded-t-xl bg-role-surface"
               :class="{ sticky: isSticky }"
             >
-              <h1 class="sr-only" v-text="pageTitle" />
               <oc-hidden-announcer :announcement="selectedItemsAnnouncement" level="polite" />
               <div class="flex justify-between items-center h-12">
+                <h1
+                  :class="hasSingleBreadcrumb ? 'm-0 text-xl font-semibold' : 'sr-only'"
+                  v-text="pageTitle"
+                />
                 <oc-breadcrumb
+                  v-if="!hasSingleBreadcrumb"
                   id="admin-settings-breadcrumb"
                   :items="breadcrumbs"
                   :mobile-breakpoint="isSideBarOpen ? 'md' : 'sm'"
@@ -168,6 +172,8 @@ const appBarRef = useTemplateRef<HTMLElement>('appBarRef')
 const limitedScreenSpace = ref(false)
 
 const pageTitle = computed(() => breadcrumbs.at(-1)?.text || '')
+// a lone breadcrumb only repeats the page title, which is then shown as a visible heading instead
+const hasSingleBreadcrumb = computed(() => breadcrumbs.length <= 1)
 
 const selectedItemsAnnouncement = computed(() => {
   if (batchActionItems.length === 0) {

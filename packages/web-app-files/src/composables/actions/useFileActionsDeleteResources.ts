@@ -24,7 +24,7 @@ import {
 } from '@opencloud-eu/web-pkg'
 import { Resource, SpaceResource } from '@opencloud-eu/web-client'
 import { dirname } from 'path'
-import { computed, ref, unref } from 'vue'
+import { computed, nextTick, ref, unref } from 'vue'
 import { useGettext } from 'vue3-gettext'
 import { storeToRefs } from 'pinia'
 import { useFileActionsUndoDelete } from './files/useFileActionsUndoDelete'
@@ -240,8 +240,51 @@ export const useFileActionsDeleteResources = () => {
     )
   }
 
+  // The deleted rows vanish, so the focus would fall back to <body>. Remember the row that follows
+  // the deleted ones and move the focus there afterwards (or to the list heading if there is none).
+  const getFocusTargetAfterDelete = (deleted: Resource[]) => {
+    const deletedPaths = new Set(deleted.map(({ path }) => path))
+    const rows = Array.from(
+      document.querySelectorAll<HTMLElement>('#files-space-table tbody tr')
+    ).map((row) => ({
+      row,
+      path: row
+        .querySelector('[data-test-selection-resource-path]')
+        ?.getAttribute('data-test-selection-resource-path')
+    }))
+    const lastDeletedIndex = rows.map(({ path }) => deletedPaths.has(path)).lastIndexOf(true)
+    const nextPath = rows
+      .slice(lastDeletedIndex + 1)
+      .find(({ path }) => path && !deletedPaths.has(path))?.path
+    return () => {
+      const focusIsLost = !document.activeElement || document.activeElement === document.body
+      if (!focusIsLost) {
+        return
+      }
+      const nextRow = nextPath
+        ? Array.from(document.querySelectorAll<HTMLElement>('#files-space-table tbody tr')).find(
+            (row) =>
+              row
+                .querySelector('[data-test-selection-resource-path]')
+                ?.getAttribute('data-test-selection-resource-path') === nextPath
+          )
+        : undefined
+      const target =
+        nextRow?.querySelector<HTMLElement>(
+          '.oc-resource-name-line a, .oc-resource-name-line button'
+        ) ?? document.querySelector<HTMLElement>('#files h1')
+      if (target) {
+        if (!target.matches('a, button')) {
+          target.setAttribute('tabindex', '-1')
+        }
+        target.focus()
+      }
+    }
+  }
+
   const filesList_delete = (resources: Resource[]) => {
     const deletionId = ++deletionCount
+    const restoreFocus = getFocusTargetAfterDelete(resources)
     resourcesToDelete.value = [...resources]
     resourcesStore.addResourcesIntoDeleteQueue(unref(resourcesToDelete).map(({ id }) => id))
     unref(resourcesToDelete).forEach(({ id }) => resourcesStore.removeSelection(id))
@@ -321,6 +364,7 @@ export const useFileActionsDeleteResources = () => {
           // user hasn't navigated to another location meanwhile
           if (originalCurrentFolderId === unref(currentFolder)?.id) {
             resourcesStore.removeResources(deletedResources)
+            nextTick(restoreFocus)
 
             const activeFilesCount = resourcesStore.activeResources.length
             const pageCount = Math.ceil(unref(activeFilesCount) / unref(itemsPerPage))

@@ -14,11 +14,8 @@
         :is-resource-clickable="isResourceClickable"
         class="relative"
         :class="{ 'hover:underline': isResourceClickable }"
-        :aria-label="
-          isResourceClickable
-            ? $gettext('Open »%{name}«', { name: resource?.name ?? '' })
-            : undefined
-        "
+        :aria-hidden="isResourceClickable ? 'true' : undefined"
+        :tabindex="isResourceClickable ? -1 : undefined"
         @click="emitClick"
       >
         <oc-image
@@ -55,6 +52,7 @@
           :resource="resource"
           :is-resource-clickable="isResourceClickable"
           :link="link"
+          :aria-label="resource.locked ? `${resource.name} (${tooltipLabelIcon})` : resource.name"
           class="min-w-0 hover:outline-offset-0 focus:outline-offset-0"
           :class="{ 'hover:underline': isResourceClickable, 'overflow-hidden': $slots.nameAppend }"
           @click="emitClick"
@@ -80,7 +78,7 @@
           :is="parentFolderComponentType"
           v-if="isPathDisplayed"
           :to="parentFolderLink"
-          class="parent-folder flex items-center truncate px-0.5 mr-2 -ml-0.5 hover:bg-transparent"
+          class="parent-folder flex items-center min-h-6 truncate px-0.5 mr-2 -ml-0.5 hover:bg-transparent"
           :class="{ 'cursor-pointer': parentFolderLink, 'cursor-default': !parentFolderLink }"
         >
           <oc-icon v-bind="parentFolderLinkIconAttrs" class="mr-1" size-class="size-4" />
