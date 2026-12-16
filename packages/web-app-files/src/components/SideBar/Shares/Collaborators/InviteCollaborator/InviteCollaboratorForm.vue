@@ -5,9 +5,13 @@
     class="[&_.vs\_\_actions]:!flex-nowrap [&_.vs\_\_search]:min-w-40 mb-4"
   >
     <div @keydown.enter.capture="onInviteInputEnter">
-      <div class="flex justify-between mb-1">
-        <div class="flex items-center">
-          <label :aria-hidden="true" for="files-share-invite-input" class="inline-block">
+      <div class="flex justify-between items-center flex-nowrap mb-1">
+        <div class="flex items-center min-w-0">
+          <label
+            :aria-hidden="true"
+            for="files-share-invite-input"
+            class="inline-block whitespace-nowrap"
+          >
             {{ label }}
           </label>
           <oc-contextual-helper
@@ -16,8 +20,13 @@
             class="pl-1"
           />
         </div>
-        <copy-private-link :resource="resource" />
+        <copy-private-link :resource="resource" aria-describedby="files-share-internal-link-help" />
       </div>
+      <p
+        id="files-share-internal-link-help"
+        class="text-sm text-role-on-surface-variant mt-0 mb-2"
+        v-text="$gettext('Internal link: opens the file for people who already have access.')"
+      />
       <oc-select
         id="files-share-invite-input"
         ref="ocSharingAutocomplete"
@@ -101,7 +110,6 @@
     <div class="flex justify-between flex-wrap mt-2">
       <role-dropdown
         mode="create"
-        class="max-w-40"
         :is-external="isExternalShareRoleType"
         @option-change="collaboratorRoleChanged"
       />
